@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityTrack - Real-Time Bus Tracking</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-bus"></i>
+                <span>CityTrack</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#tracking" class="nav-link">Live Tracking</a>
+                <a href="#routes" class="nav-link">Routes</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Homepage Section -->
+    <section id="home" class="section active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-background">
+                <div class="city-skyline">
+                    <div class="building"></div>
+                    <div class="building"></div>
+                    <div class="building"></div>
+                    <div class="building"></div>
+                    <div class="building"></div>
+                </div>
+                <div class="animated-bus">
+                    <i class="fas fa-bus"></i>
+                </div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Real-Time Bus Tracking for Small Cities</h1>
+                    <p class="hero-subtitle">Never miss your bus again! Track real-time locations, get accurate ETAs, and plan your journey with confidence.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn--primary btn--lg" onclick="navigateToSection('tracking')">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Track Your Bus
+                        </button>
+                        <button class="btn btn--outline btn--lg" onclick="navigateToSection('routes')">
+                            <i class="fas fa-route"></i>
+                            View Routes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Value Proposition Cards -->
+        <div class="container">
+            <div class="value-props">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3>GPS Tracking</h3>
+                    <p>Real-time location updates with high precision GPS technology</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>ETA Predictions</h3>
+                    <p>Accurate arrival time estimates based on traffic and route data</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Eco-Friendly</h3>
+                    <p>Promote public transportation for a greener future</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Low Data Usage</h3>
+                    <p>Optimized for minimal data consumption and fast loading</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Counter -->
+        <div class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="25">0</div>
+                        <div class="stat-label">Total Buses</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="8">0</div>
+                        <div class="stat-label">Active Routes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="1250">0</div>
+                        <div class="stat-label">Daily Riders</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="3">0</div>
+                        <div class="stat-label">Cities Covered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Tracking Section -->
+    <section id="tracking" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Live Bus Tracking</h2>
+                <p>Track buses in real-time and never miss your ride</p>
+            </div>
+            
+            <div class="tracking-controls">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search routes or stops..." id="track-search">
+                </div>
+                <div class="tracking-actions">
+                    <button class="btn btn--secondary" id="refresh-btn">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="auto-update">
+                        <span class="slider"></span>
+                        Auto Update
+                    </label>
+                </div>
+            </div>
+
+            <div class="tracking-layout">
+                <div class="map-container">
+                    <div class="map-view" id="map-view">
+                        <div class="map-marker bus-marker on-time" data-bus="BUS001" style="top: 30%; left: 25%;">
+                            <i class="fas fa-bus"></i>
+                            <div class="marker-tooltip">BUS001 - Route 1<br>ETA: 5 min</div>
+                        </div>
+                        <div class="map-marker bus-marker delayed" data-bus="BUS002" style="top: 60%; left: 60%;">
+                            <i class="fas fa-bus"></i>
+                            <div class="marker-tooltip">BUS002 - Route 2<br>ETA: 12 min</div>
+                        </div>
+                        <div class="map-marker bus-marker arriving" data-bus="BUS003" style="top: 40%; left: 80%;">
+                            <i class="fas fa-bus"></i>
+                            <div class="marker-tooltip">BUS003 - Route 3<br>ETA: 2 min</div>
+                        </div>
+                        <div class="map-overlay">Interactive Map</div>
+                    </div>
+                </div>
+                
+                <div class="bus-list-panel">
+                    <h3>Live Buses</h3>
+                    <div class="filters">
+                        <select id="route-filter">
+                            <option value="">All Routes</option>
+                            <option value="Route 1">Route 1</option>
+                            <option value="Route 2">Route 2</option>
+                            <option value="Route 3">Route 3</option>
+                        </select>
+                    </div>
+                    <div class="bus-list" id="bus-list">
+                        <!-- Bus items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Routes & Schedule Section -->
+    <section id="routes" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Routes & Schedule</h2>
+                <p>Explore all available routes and their timetables</p>
+            </div>
+            
+            <div class="routes-grid" id="routes-grid">
+                <!-- Route cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Authority Dashboard Section -->
+    <section id="dashboard" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Authority Dashboard</h2>
+                <p>Fleet management and analytics for transport authorities</p>
+            </div>
+            
+            <div class="dashboard-login" id="dashboard-login">
+                <div class="login-card">
+                    <div class="login-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Authority Login</h3>
+                        <p>Access fleet management and analytics</p>
+                    </div>
+                    <form class="login-form" id="login-form">
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control" id="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" required>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="dashboard-content hidden" id="dashboard-content">
+                <div class="dashboard-widgets">
+                    <div class="widget">
+                        <div class="widget-header">
+                            <h4>Fleet Overview</h4>
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <div class="widget-content">
+                            <div class="fleet-stats">
+                                <div class="fleet-stat">
+                                    <span class="stat-value">21</span>
+                                    <span class="stat-label">Active</span>
+                                </div>
+                                <div class="fleet-stat">
+                                    <span class="stat-value">3</span>
+                                    <span class="stat-label">Maintenance</span>
+                                </div>
+                                <div class="fleet-stat">
+                                    <span class="stat-value">1</span>
+                                    <span class="stat-label">Offline</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="widget">
+                        <div class="widget-header">
+                            <h4>Today's Ridership</h4>
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="widget-content">
+                            <div class="ridership-chart">
+                                <div class="chart-bar" style="height: 60%;" data-value="750"></div>
+                                <div class="chart-bar" style="height: 80%;" data-value="1000"></div>
+                                <div class="chart-bar" style="height: 45%;" data-value="562"></div>
+                                <div class="chart-bar" style="height: 90%;" data-value="1125"></div>
+                                <div class="chart-bar" style="height: 100%;" data-value="1250"></div>
+                            </div>
+                            <p>Peak hours: 8-9 AM, 5-6 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="widget">
+                        <div class="widget-header">
+                            <h4>Popular Routes</h4>
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <div class="widget-content">
+                            <div class="route-popularity">
+                                <div class="route-item">
+                                    <span>Route 2 - University</span>
+                                    <div class="popularity-bar">
+                                        <div class="popularity-fill" style="width: 95%;"></div>
+                                    </div>
+                                </div>
+                                <div class="route-item">
+                                    <span>Route 1 - City Center</span>
+                                    <div class="popularity-bar">
+                                        <div class="popularity-fill" style="width: 85%;"></div>
+                                    </div>
+                                </div>
+                                <div class="route-item">
+                                    <span>Route 3 - Hospital</span>
+                                    <div class="popularity-bar">
+                                        <div class="popularity-fill" style="width: 70%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn--outline" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>About CityTrack</h2>
+                <p>Making public transportation smarter and more accessible</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="mission-section">
+                    <h3>Our Mission</h3>
+                    <p>We believe in creating sustainable, efficient public transportation systems that connect communities and reduce environmental impact. Our real-time tracking technology makes bus travel more reliable and user-friendly for everyone.</p>
+                </div>
+                
+                <div class="team-section">
+                    <h3>Meet Our Team</h3>
+                    <div class="team-grid" id="team-grid">
+                        <!-- Team members will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="contact-section">
+                    <h3>Contact Us</h3>
+                    <div class="contact-layout">
+                        <div class="contact-form-container">
+                            <form class="contact-form" id="contact-form">
+                                <div class="form-group">
+                                    <label class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="contact-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="contact-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Message</label>
+                                    <textarea class="form-control" id="contact-message" rows="4" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn--primary">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="faq-section">
+                            <h4>Frequently Asked Questions</h4>
+                            <div class="faq-list">
+                                <div class="faq-item">
+                                    <div class="faq-question">How accurate is the real-time tracking?</div>
+                                    <div class="faq-answer">Our GPS tracking provides location updates every 30 seconds with 95% accuracy.</div>
+                                </div>
+                                <div class="faq-item">
+                                    <div class="faq-question">Is the service free to use?</div>
+                                    <div class="faq-answer">Yes, CityTrack is completely free for passengers and cities to use.</div>
+                                </div>
+                                <div class="faq-item">
+                                    <div class="faq-question">How do I report issues?</div>
+                                    <div class="faq-answer">Use the contact form above or email us at support@citytrack.com</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-bus"></i>
+            <div>Loading...</div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
